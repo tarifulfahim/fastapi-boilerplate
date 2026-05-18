@@ -1,0 +1,54 @@
+[project]
+name = "fastapi-boilerplate"
+version = "0.1.0"
+description = "Production-minded FastAPI starter with uv, optional async SQLAlchemy, Alembic, and Clerk auth."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "alembic>=1.14.0",
+    "asyncpg>=0.30.0",
+    "fastapi>=0.115.6",
+    "httpx>=0.28.1",
+    "pydantic-settings>=2.7.0",
+    "python-jose[cryptography]>=3.3.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "structlog>=24.4.0",
+    "uvicorn[standard]>=0.32.1",
+]
+
+[dependency-groups]
+dev = [
+    "aiosqlite>=0.20.0",
+    "mypy>=1.13.0",
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.8.4",
+]
+
+[tool.uv]
+package = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.11"
+plugins = ["pydantic.mypy", "sqlalchemy.ext.mypy.plugin"]
+strict = true
+mypy_path = "src"
+warn_unused_ignores = true
+warn_return_any = true
+
+[[tool.mypy.overrides]]
+module = ["jose.*"]
+ignore_missing_imports = true
